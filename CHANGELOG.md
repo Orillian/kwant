@@ -33,6 +33,9 @@ kwant 0.12.4: folders you add from the Map tab.
 ### Changed
 - Inbox › New is now Needs you: one list of cards, with everything waiting on you on top (questions, approvals, failures, reviews, and the pushes, spending stop, goals, facts and budgets that used to sit above it as strips) and what finished while you were away below. Every row shows its bot, what it's doing and one plain sentence of what it needs, with its buttons kept (#1634)
 
+### Security
+- A pocket app you make can't add a link element from its script any more, so it can't send what a guest sees to another site through a prerender request; the app stops instead (#1649)
+
 ## [Mac 0.12.3] - 2026-12-09
 
 kwant 0.12.3: passwords imported from your browser.
