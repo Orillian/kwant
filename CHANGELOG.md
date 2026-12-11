@@ -30,6 +30,9 @@ kwant 0.12.4: folders you add from the Map tab.
 - When the bot list can't load, the home screen no longer shows the first-run "Add your bots" card or says #general has "0 bots" (#1737)
 - Run details list each tool call once, inside its step: a tool step opens to its Input and Result with one status word and one time, instead of a second "Used N tools" list under the steps, and kwant's own tools no longer show "kwnt_tools" (#1863)
 
+### Changed
+- Inbox › New is now Needs you: one list of cards, with everything waiting on you on top (questions, approvals, failures, reviews, and the pushes, spending stop, goals, facts and budgets that used to sit above it as strips) and what finished while you were away below. Every row shows its bot, what it's doing and one plain sentence of what it needs, with its buttons kept (#1634)
+
 ## [Mac 0.12.3] - 2026-12-09
 
 kwant 0.12.3: passwords imported from your browser.
