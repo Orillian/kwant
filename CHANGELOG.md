@@ -44,6 +44,7 @@ kwant 0.12.3: passwords imported from your browser.
 
 ### Changed
 - The Dev desk on the new cards: one quiet header line, tabs as one segmented control with plain counts, and one main button per card. A change in Building that waits on you is outlined and has one button, Open the approval. "Tested" on a merged change is the page's only shiny sticker (#1638)
+- Result cards in chat (tables, charts, comparisons, findings, numbers, steps, checks and files) sit on the same calm cards as the rest of kwant, with quiet buttons and one shared menu style. Only a fully verified result keeps its Verified stamp and only a comparison's pick keeps its Pick sticker (#1639)
 
 ### Fixed
 - The folder picker in Create New Team and Team settings keeps keyboard focus, and Esc closes just the picker (#1730)
