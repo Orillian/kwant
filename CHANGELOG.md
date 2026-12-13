@@ -8,6 +8,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.10] - 2026-12-13
+
+kwant 0.12.10: smaller changes and fixes.
+
+### Added
+- Groundwork for moving a space's saved keys to your own kwant server: the server now has its own move key, and keys sent with a move are locked with it, so only that server can open them and the move file never holds them in the clear. Sign-ins and Telegram links still stay behind. The choice to send them comes in a later release (#1753)
+- A bot's Memory tab shows its last overnight tidy: which notes merged, which went and which disagree, with Undo and Tidy now (#1907)
+
+### Changed
+- The chat messages and the floating composer now share one centred column on wide windows, and a reply's wide table or code block can grow to about 1100 px (#2043)
+
+### Fixed
+- Framework steps: when a bot ends a step with `Done:` (or you approve it), the next step now starts by itself instead of waiting for you to nudge the team. Its own bot starts it, or the lead hands it on; nothing starts while a card waits for you, a hand-off is still running, or after you wrote or pressed Stop (#1842)
+- Trip split, Gather, Secret Santa, queue and front desk cards now carry the "Open in Telegram" link, like bot-made pocket apps, and the bot's reply names the same link (#2025)
+- The trip, Secret Santa and Gather cards show Send in Telegram when the box has a lasting https address, a short reason when the card is Wi-Fi only, and say "this computer" instead of "this Mac" on boxes that aren't Macs. The trip and Gather guest pages show the pocket's name in the browser tab and in Telegram, not "Join the quiz" (#2024)
+- The Mission Board's "This week" labels wrap to two lines instead of cutting off when the AutoFix tile is shown (#2023)
+- A pocket app link pasted into WhatsApp, Telegram or iMessage now shows the app's own title, a line about it and a picture, instead of "Join the quiz" for every app. Guests' names and amounts never appear in the preview (#2027)
+- Two kwnts on one data folder no longer wipe each other's MCP directory rows (#2028)
+- When the person does a delegated step after the delegation ended, the lead bot is told the teammate got the person's reply, not "an answer to its question" (#2021)
+- A space move cut off by a restart no longer leaves its upload file on your server (#2039)
+- A ready quiz that hasn't been opened yet says its Wi-Fi address shows "when you open the quiz", instead of "as soon as it does" (#2035)
+- A wrong xAI key is now refused when you add it, instead of being saved as not checked (#2040)
+- Messages and bot guides now point to Settings › This space › Apps & accounts, the page's real name (#2047)
+- Landed cards now ask the next bot when one can't write the summary, and never show an engine's raw error (#2049)
+- A code edit could slip through before the plan was approved, if it came before the turn's permission session was set up: the plan lock is now held first (#2005)
+
 ## [Mac 0.12.9] - 2026-12-13
 
 kwant 0.12.9: a status bar on the desktop and a model picker with prices.
