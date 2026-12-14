@@ -8,6 +8,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.11] - 2026-12-14
+
+kwant 0.12.11: smaller changes and fixes.
+
+### Added
+- Send in WhatsApp in the Share sheet and on the trip, Secret Santa and Gather cards: one tap opens WhatsApp's chat picker with the invite and the from-anywhere link. Shown only when the pocket has a from-anywhere https address. The Quiz, Front desk and booking desk cards now say "this computer" instead of "this Mac" on Linux, Windows or a server (#2026)
+- Each channel now reports how many bot replies the person hasn't read yet, and the Mission board reports how many missions are still open, so the sidebar can show real counts (#2064)
+- Routines can be drafted from one sentence: the server turns "every weekday at 9 check my inbox" into a routine's name, instructions and schedule on the person's clock, without saving anything until the person adds it (#2076)
+
+### Changed
+- The desktop app now floats its rail, sidebar, main view and Panel as rounded sheets on a soft canvas, and the status bar sits at the bottom of the main view on every page (#2068)
+- From 768 to 1279 px wide the sidebar folds away to make room: opening the Panel at 1024 to 1279 keeps it beside the chat instead of squeezing it, and under 1024 the Panel floats over the chat as a sheet. Show sidebar, the first button in the header, opens the sidebar as a drawer (#2069).
+
+### Fixed
+- Find a tool no longer shows the wrong MCP server when its saved copy of the registry gets overwritten on disk by another entry's data; it searches the registry directly and rebuilds the copy on its next sync (#2033)
+- A Ready quiz with no box yet no longer offers Big screen or Stop, which could not work yet (#2053)
+- Copying code from a long message no longer unfolds the whole message (#2059)
+- A guest whose name looks like HTML can make a Secret Santa again; it just shows no host name (#2051)
+- A failed routine that posts in a thread now clears from the Inbox once its bot replies in that thread (#2058)
+- A moved space keeps your approvals choice, so the one-time approvals tip doesn't come back (#2067)
+- The watchdog no longer flags a message as steered just because the bot read its own notes or tasks first (#2071)
+- A long line in a code block now shows a fade at the right edge, like wide tables do (#2073)
+- A linked copy whose name holds `.part-` is no longer mistaken for a half copy after a crash, so Dev mode puts its moved-aside copy back instead of sweeping it away (#2075)
+
 ## [Mac 0.12.10] - 2026-12-13
 
 kwant 0.12.10: smaller changes and fixes.
