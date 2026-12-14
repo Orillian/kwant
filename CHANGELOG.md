@@ -8,6 +8,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.12] - 2026-12-14
+
+kwant 0.12.12: spaces that keep running on your own server while your Mac is off and a slimmer space rail.
+
+### Added
+- Move a space to your own kwant server from the space menu, so its bots and routines keep working while your Mac is off (#1728)
+
+### Changed
+- The space rail is now a slim floating capsule: each space keeps its own icon, the current one is lifted with a ring, a small count shows when a space needs you, and Help and Settings sit together at the bottom. Help in the rail opens the guide for the view you're on (#2079)
+- A refused memory tidy Undo names the note it is about: the 409 now carries `note_id` next to the same reason (#2093)
+
+### Fixed
+- A formula on its own line can now be reached with Tab and is read out as "Formula", like code blocks, with a visible focus ring (#2087)
+- When a teammate picks a task back up after your late answer and the AI provider fails, the chat now says the task couldn't be finished instead of posting the raw error as the result (#2091)
+- A bot's reply in its direct chat or a channel's main chat no longer clears a failed run of a routine that posts in one of its threads from Away; that run clears when the bot replies in the thread itself (#2088)
+- Open in Telegram on a pocket app's share sheet now opens the app in Telegram directly, and Send in Telegram drafts the invite with the sentence first and the link last (#2096)
+
 ## [Mac 0.12.11] - 2026-12-14
 
 kwant 0.12.11: smaller changes and fixes.
