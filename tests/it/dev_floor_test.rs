@@ -5,7 +5,7 @@
 //! is always accepted. A floor card's **Always allow** covers that kind of step from that bot in
 //! that space, until the person takes it back.
 
-mod common;
+use crate::common;
 
 use common::*;
 use kwnt::db::dev_mode::DevBackupRow;
