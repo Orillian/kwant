@@ -79,6 +79,7 @@ pub mod framework_changes;
 pub mod frameworks;
 pub mod bot_email;
 pub mod life;
+pub mod life_runner;
 pub mod memory_tidy;
 pub mod channel_reads;
 pub mod life_geo;
@@ -399,6 +400,8 @@ impl Database {
         db.migrate_life().await?;
         // kwant Life S8: the cache of public map and weather answers (add-only, no foreign key, no space_id)
         db.migrate_life_geo().await?;
+        // kwant Life prep runner: reminders armed after the yes (add-only)
+        db.migrate_life_runner().await?;
         db.pool.close().await;
 
         // Said out loud rather than left to sqlx's default: every writer, a goal proposal
