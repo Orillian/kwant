@@ -570,6 +570,11 @@ impl Database {
                 || table == "channel_reads"
                 // Life S16: nudge budget counters start over on the new kwant
                 || table == "life_nudges"
+                // Life S5: the reader's daily read counts start over too
+                || table == "life_reads"
+                // Life S4: a mailbox's already-read markers name the old source ids; the source
+                // arrives off and is read afresh once reconnected
+                || table == "life_mail_seen"
                 || virtual_tables.iter().any(|v| table == v || table.starts_with(&format!("{v}_")))
             {
                 continue;
@@ -816,7 +821,7 @@ impl Database {
         }
         // Life rows (S16), each before what it points at
         let mut life: Vec<String> = Vec::new();
-        for table in ["life_nudges", "life_receipts", "life_steps", "life_facts", "life_signals", "life_moments", "life_sources", "life_kind_prefs", "life_spaces"] {
+        for table in ["life_mail_seen", "life_reads", "life_nudges", "life_receipts", "life_steps", "life_facts", "life_signals", "life_moments", "life_sources", "life_kind_prefs", "life_spaces"] {
             if self.table_exists(table).await? {
                 life.push(format!("DELETE FROM {table} WHERE space_id = ?1"));
             }
@@ -1371,6 +1376,8 @@ mod tests {
             assert!(at(parent) < at(child), "{child} after {parent}");
         }
         assert!(!MOVED_TABLES.contains(&"life_nudges"));
+        assert!(!MOVED_TABLES.contains(&"life_reads"));
+        assert!(!MOVED_TABLES.contains(&"life_mail_seen"));
         assert!(!MOVED_TABLES.contains(&"life_geo_cache"));
         for t in MOVED_TABLES {
             assert!(owned_where(t).is_some(), "{t} has an owned_where arm");
