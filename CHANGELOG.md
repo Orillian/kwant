@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.23] - 2026-12-18
+
+kwant 0.12.23: smaller changes and fixes.
+
+### Changed
+- kwant's encryption libraries (the RustCrypto set: AES, SHA-2, Argon2 and the rest) are updated to their latest versions (#2301)
+
+### Fixed
+- When you've pressed Always allow on merging for a bot or a team, a coding step now merges its pull request itself once the tests and checks pass, instead of waiting for you; a standing rule such as "always merge your code" no longer opens a new change; and when a change closes, kwant stops reminding you about what its steps were waiting on (#2368)
+- Bots can now fetch from GitHub with your connected account, so they start new branches from the latest main instead of asking you to add a token (#2369)
+- The browser pane's header chip no longer draws the saved mode as in use when it can't run: VM without Docker now shows neutral, with "VM needs Docker on this computer. Install it, or use Local." (#1799, #2371)
+
 ## [Mac 0.12.22] - 2026-12-18
 
 kwant 0.12.22: smaller changes and fixes.
