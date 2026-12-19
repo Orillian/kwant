@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.24] - 2026-12-19
+
+kwant 0.12.24: smaller changes and fixes.
+
+### Fixed
+- A goal a bot proposes with an unusual check field no longer stops its draft from opening (#2375)
+- Bots see the 500-character limit for saved notes up front, so they no longer retry rewrites that are too long; a note that is still too long is refused with its length and a hint to save the rest as a second note (#2376)
+- kwant's local Chrome gets 45 seconds, not 20, to open its debugging port on a cold start, so a slow first launch (several bots' browsers starting at once, or a slower disk) no longer fails as "did not open its debugging port in time" (#2377)
+- When a bot's browser runs in its own container (kwant in Docker), a localhost address the bot opens now reaches the app it started in its workspace, and the bot is told the address it really opened; if nothing answers there, it hears which port to start instead of "check the address" (#2378)
+- The watchdog no longer flags `Bearer <token>` in escaped text or a plain number such as `token = 40 ms` as a key (#2380)
+
 ## [Mac 0.12.23] - 2026-12-18
 
 kwant 0.12.23: smaller changes and fixes.

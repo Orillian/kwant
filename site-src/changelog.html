@@ -27,6 +27,18 @@ card_art: team
   </div>
 </nav>
 
+<section id="new-01224" class="fgroup">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">New in 0.12.24</p>
+      <h2>Smaller changes in 0.12.24</h2>
+    </div>
+    <ul class="flist">
+      <li id="fixes-01224" class="span3"><h3>Smaller changes in 0.12.24</h3><p>A goal a bot proposes now always opens for your review, even when its check has a field kwant doesn't know. Such a field shows under its own name with its value as written. Bots now know a saved note holds at most 500 characters before they write one. A note that is still too long is refused with its length and a hint to save the rest as a second note, so bots stop retrying the same rewrite. When several bots open a browser on your computer at once, or the disk is slow, the browser now gets more time to start instead of failing with "did not open its debugging port in time". When kwant runs in Docker with its browser in a separate container, a localhost address a bot opens now goes to the app the bot started in its workspace, and the bot is told the real address. If nothing answers there, the bot hears which port to start instead of "check the address". The watchdog no longer raises a leaked-key alert for a placeholder token written inside escaped text, such as a sample config a bot pushes, or for a short number such as token = 40 ms. Real keys are still flagged.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section id="new-01223" class="fgroup">
   <div class="wrap">
     <div class="section-head">
