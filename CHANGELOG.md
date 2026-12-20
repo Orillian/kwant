@@ -8,6 +8,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.28] - 2026-12-20
+
+kwant 0.12.28: smaller changes and fixes.
+
+### Changed
+- While a bot works, its card now counts "10 calls" instead of "Steps 10", and counts only real tool calls, so it no longer reads like the plan's "Step 4 of 7"; before the first call it says "Details". On a phone the Work button in the chat header now shows the word "Work" under its icon, like Edit and Browser beside it (#2445)
+- The lead's check of a finished hand-off now shows on its result card as Passed or Sent back, with a short note, instead of as a second message in the chat. A send-back still adds one short line to the chat (#2440)
+
+### Fixed
+- Saving the project map now says when a linked folder was too big to read in full: the reply to the bot that draws the map names the folder and why (listing ran out of time, or it has more files than kwant lists), and the stored map records it (#2426)
+- Done items you already opened stay read after you reload the page: kwant now remembers in this browser, for 7 days, when you last opened each bot's chat (#2428)
+- An app's file tool can no longer change code while a plan waits for your OK just by naming its file filePath, target_file, relative_path or oldPath: kwant now reads the file argument whatever its spelling, and planning documents stay writable (#2431)
+- The "secret leaving" Needs-you card no longer shows the key in its evidence when the key sits inside a long template value that closes on the same line, such as `{{ default "…" .Values.token }}` or `${{ … }}`: the whole value is hidden and the text after it stays readable. Which calls raise a card doesn't change (#2432)
+- A one-line command step no longer repeats its command under a "Show command" button when the call's Input already shows it, so with Show more detail on the command appears once instead of twice. A step with no recorded call keeps its button (#2435)
+- The Move to my own server dialog now accepts the start-up lines your server printed when they are pasted together, the listening address and the 🔒 sign-in link: kwant uses the first link that carries a sign-in code. A link that still says `<this-host>` needs your server's address put in first, as the server's own output says (#2437)
+- A tags, base or mode value that holds only a word like "published" or "self-publishing" no longer gets the "This pushes code" card, so tagging a note Published in Notion or Airtable goes ahead without asking. A version tag such as `v1.2` and the plain words release, merge and deploy still ask (#2443)
+- The card about a secret leaving no longer shows up for a README example with a JSON header like `{"Authorization": "Bearer <token>"}`: a placeholder after Bearer, Basic, Digest or Token is now read as a placeholder. A real key after the word still raises the card, even inside brackets, and stays out of its evidence (#2447)
+- When a lead checks several finished hand-offs at once and sends one back, its chat line now names each card it sent back, with the reason, so it can't read as if everything passed. After a results turn that failed or came back empty, the lead's check now keeps its whole chat line instead of going silent (#2444)
+- A hand-off card now shows the lead's check after the live connection drops and comes back, for example a phone that fell asleep, without a reload, when the hand-off ended in the last 10 minutes (#2446)
+- Alerts from your other spaces, and the live picture on a bot's sandbox page, keep coming after kwant restarts behind a proxy, without a reload. Before, the browser gave up for good after the proxy answered with an error, and they stayed silent until you reloaded the page (#2450)
+- A bot fixing a broken goal is no longer told about an older incident's failed attempt. If the first look at this break failed, the next attempt now hears why (#2454)
+
 ## [Mac 0.12.27] - 2026-12-20
 
 kwant 0.12.27: a Work tab that shows the bot's plan as it works.
