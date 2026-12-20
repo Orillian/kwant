@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.29] - 2026-12-20
+
+kwant 0.12.29: smaller changes and fixes.
+
+### Fixed
+- When a Dev repo is renamed or re-keyed, the folders linked to it now move with it, so its project map keeps their parts instead of losing them (#2456)
+- When kwant's push for a bot fails (turned down, no write access or GitHub unreachable), your Push anyway is kept for the bot's retry and the card no longer says Pushed (#2458)
+- On a Mac, a private GitHub repo's pre-push check now fetches with the bot's GitHub connection, so the card lists only what the push changes instead of every file (#2461)
+
 ## [Mac 0.12.28] - 2026-12-20
 
 kwant 0.12.28: smaller changes and fixes.
