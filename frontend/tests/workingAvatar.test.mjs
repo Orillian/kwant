@@ -33,7 +33,7 @@ test('36d: one polite region says line 1 as a sentence; the scene, line 1 and th
   assert.doesNotMatch(html, /<button/, 'no steps yet: nothing to open');
 });
 
-test('36d: a shell step names the host in bright type, draws the command glyph, and the Steps toggle controls its list', () => {
+test('36d: a shell step names the host in bright type, draws the command glyph, and the calls toggle controls its list', () => {
   const live = { turnId: 't1', thinking: {}, steps: [
     { id: 's1', kind: 'tool', status: 'failed', title: 'Running `ssh root@203.0.113.66 uptime`', started_at: '2026-11-25T00:00:00Z' },
     { id: 's2', kind: 'tool', status: 'running', title: 'Running `ssh root@203.0.113.66 ls state/`', started_at: '2026-11-25T00:00:03Z' },
@@ -45,14 +45,31 @@ test('36d: a shell step names the host in bright type, draws the command glyph, 
   for (const [x, y] of [[19, 8], [20, 9], [19, 10]]) assert.match(html, new RegExp(`<rect x="${x}" y="${y}" width="1" height="1" fill="var\\(--kw-wa-type\\)"`));
   assert.match(html, /class="kw-wa-l kw-wa-l1" x="22" y="9" width="9"/);
   assert.match(html, /class="kw-wa-l kw-wa-l3" x="19" y="12" width="7"/);
-  assert.match(html, /<button type="button" aria-expanded="false" aria-controls="live-t1-steps" aria-label="Steps, 2, 1 retried" data-scene-steps="" class="min-h-7 /);
+  assert.match(html, /<button type="button" aria-expanded="false" aria-controls="live-t1-steps" aria-label="2 calls, 1 retried" data-scene-steps="" class="min-h-7 /);
   assert.match(html, /<div id="live-t1-steps" hidden="" class="border-t border-hairline" data-scene-steps-list="">/);
+  // work-tab-labels N1: the toggle counts calls, so it never reads like the strip's plan "Step 4 of 7".
+  assert.match(html, /data-scene-steps=""[^>]*><span>2 calls<\/span>/);
+  assert.doesNotMatch(html, /<span>Steps /);
   assert.match(html, /data-scene-footer="">Runs on Claude Code CLI · this machine<\/p>/, 'the engine note is the list footer');
   const phone = scene('Quant', { live, phone: true });
   assert.match(phone, /width="72" height="36"/);
-  assert.match(phone, /class="min-h-11 /, 'Steps taps at 44 px on a phone');
+  assert.match(phone, /class="min-h-11 /, 'the calls toggle taps at 44 px on a phone');
   const plain = scene('Quant', { live: { ...live, steps: [{ id: 'r', kind: 'tool', status: 'running', title: 'Using `Read` (notes.md)', started_at: '2026-11-25T00:00:00Z' }] } });
   assert.match(plain, /data-glyph="lines"/);
+  assert.match(plain, /aria-label="1 call" data-scene-steps=""/, 'one call is singular, in the name too');
+  assert.match(plain, /<span>1 call<\/span>/);
+  // F1: only tool rows are calls. Thinking, a question, a sign-in step or a waiting approval is not one.
+  const mixed = { ...live, steps: [
+    { id: 'k', kind: 'thinking', status: 'ok', title: 'Thinking', started_at: '2026-11-25T00:00:00Z' },
+    { id: 'a', kind: 'tool', status: 'ok', title: 'Using `Read` (a.md)', started_at: '2026-11-25T00:00:01Z' },
+    { id: 'q', kind: 'question', status: 'waiting', title: 'Which store?', started_at: '2026-11-25T00:00:02Z' },
+    { id: 'h', kind: 'human_step', status: 'waiting', title: 'Sign in to GitHub', started_at: '2026-11-25T00:00:03Z' },
+    { id: 'p', kind: 'approval', status: 'waiting', tool: 'Bash', title: 'Run `ls`?', started_at: '2026-11-25T00:00:04Z' },
+    { id: 'b', kind: 'tool', status: 'running', title: 'Using `Read` (b.md)', started_at: '2026-11-25T00:00:05Z' },
+  ] };
+  assert.match(scene('Quant', { live: mixed }), /aria-label="2 calls" data-scene-steps=""[^>]*><span>2 calls<\/span>/);
+  const thinking = scene('Quant', { live: { ...live, steps: [{ id: 'k', kind: 'thinking', status: 'running', title: 'Thinking', started_at: '2026-11-25T00:00:00Z' }] } });
+  assert.match(thinking, /aria-label="Details" data-scene-steps=""[^>]*><span>Details<\/span>/, 'no call yet: no "1 call" for Thinking');
 });
 
 test('the bot is the real creature, without its ground shadow, and the paw wears its body colour', () => {

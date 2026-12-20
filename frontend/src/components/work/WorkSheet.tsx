@@ -14,7 +14,9 @@ export interface WorkButtonProps {
   buttonRef?: React.Ref<HTMLButtonElement>;
 }
 
-/** The phone header's 44 x 44 Work button (lucide route). */
+/** The phone layout's Work button (lucide route; shown below 768 px) with a visible "Work" caption, sized like its
+ *  neighbours Edit and Browser (ChatView's headPhone): below 640 px it stacks into a 44 x 44 target, from 640 to 767 px
+ *  it is the same short pill they are (work-tab-labels N2, A1). */
 export const WorkButton: React.FC<WorkButtonProps> = ({ open, onClick, buttonRef }) => (
   <button
     ref={buttonRef}
@@ -25,9 +27,12 @@ export const WorkButton: React.FC<WorkButtonProps> = ({ open, onClick, buttonRef
     aria-expanded={open}
     title="Work: what the bot is doing and what comes next"
     data-work-button=""
-    className="kw-head-btn w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-lg text-ink2 hover:text-ink hover:bg-ink/[0.06] transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+    className="kw-head-btn max-sm:flex-col max-sm:gap-0.5 max-sm:h-11 max-sm:min-w-11 max-sm:px-1 shrink-0 flex items-center justify-center gap-1.5 px-2.5 py-1 rounded-lg text-meta font-medium text-zinc-200 bg-ink/[0.04] hover:bg-ink/[0.09] hover:text-zinc-50 border border-hairline-strong transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
   >
-    <Route size={20} aria-hidden="true" />
+    <Route size={12} className="text-zinc-400" aria-hidden="true" />
+    <span className="max-sm:leading-3" data-head-caption="">
+      Work
+    </span>
   </button>
 );
 

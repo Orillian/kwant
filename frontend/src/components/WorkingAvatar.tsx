@@ -4,7 +4,7 @@ import { ChevronDown, ChevronRight, RotateCcw } from 'lucide-react';
 import { useCreatureFor, renderCreature, quirkOf } from './ModernAvatar';
 import { useLife } from '../avatarLife';
 import { Steps } from './ActivityList';
-import { isOpenStep, retriedSteps, shownStepCount, type LiveActivity } from '../activity';
+import { isOpenStep, retriedSteps, type LiveActivity } from '../activity';
 import { sceneLine } from '../workingStrip';
 import { Clock, useThrottledText } from './WorkingClock';
 import { WatchButton } from './WatchLive';
@@ -74,12 +74,16 @@ export const WorkingAvatar: React.FC<WorkingAvatarProps> = ({ name, audit, live,
   const line = sceneLine(name, { live, writing }, audit?.line);
   const said = useThrottledText(`${line.text}.`);
   const steps = live?.steps ?? [];
-  const work = shownStepCount(steps);
   const retried = retriedSteps(steps, true).size;
   const hasList = steps.length > 0 || !!footer;
   const cell = phone ? 2 : 3;
   const glyph = line.command && steps.some(isOpenStep);
-  const stepsName = `Steps, ${work}${retried ? `, ${retried} retried` : ''}`;
+  // work-tab-labels N1: the toggle counts tool calls, not plan steps (the strip's "Step 4 of 7" counts the plan), in
+  // the status bar's word ("9 calls"). Only tool rows count (F1): Thinking, a question or a sign-in step is no call.
+  // Before the first call the list holds only those rows, so the toggle says "Details".
+  const toolCalls = steps.filter((s) => s.kind === 'tool').length;
+  const calls = toolCalls ? `${toolCalls} ${toolCalls === 1 ? 'call' : 'calls'}` : 'Details';
+  const stepsName = `${calls}${retried ? `, ${retried} retried` : ''}`;
   // 16b: on a phone an audit shows its short line ("Double-checking “Weekly report”"); the region says the full one.
   // name-once: without the name (showName false) the short line is used on desktop too.
   const subject = `${name} is `;
@@ -171,7 +175,7 @@ export const WorkingAvatar: React.FC<WorkingAvatarProps> = ({ name, audit, live,
                 data-scene-steps=""
                 className={`${phone ? 'min-h-11' : 'min-h-7'} -mx-2 inline-flex items-center gap-2 rounded-md px-2 text-zinc-300 hover:bg-surface-overlay hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-ink`}
               >
-                <span>Steps {work}</span>
+                <span>{calls}</span>
                 {retried > 0 && (
                   <>
                     <Dot />
