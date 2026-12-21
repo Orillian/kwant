@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.32] - 2026-12-21
+
+kwant 0.12.32: smaller changes and fixes.
+
+### Changed
+- Ctrl K then Enter on an empty search box now goes to the chat you had open before, not the one you are already in (#2485)
+
 ## [Mac 0.12.31] - 2026-12-21
 
 kwant 0.12.31: smaller changes and fixes.
