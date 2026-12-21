@@ -8,6 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## [Mac 0.12.30] - 2026-12-21
+
+kwant 0.12.30: smaller changes and fixes.
+
+### Fixed
+- When kwant can't compare a push with where it branched off its base branch, the pre-push check card now says in one line how it compared instead (#2463)
+
 ## [Mac 0.12.29] - 2026-12-20
 
 kwant 0.12.29: smaller changes and fixes.
