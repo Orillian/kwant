@@ -1604,7 +1604,7 @@ dependencies = [
 
 [[package]]
 name = "kwnt"
-version = "0.12.36"
+version = "0.12.37"
 dependencies = [
  "aes 0.9.4",
  "argon2",
