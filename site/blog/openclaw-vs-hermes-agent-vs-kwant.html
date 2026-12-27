@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OpenClaw vs Hermes Agent vs kwant: OpenClaw, Hermes Agent or kwant: which one for what?">
 <meta property="article:published_time" content="2026-11-01">
-<meta property="article:modified_time" content="2026-11-01">
+<meta property="article:modified_time" content="2026-12-27">
 <meta property="article:tag" content="openclaw">
 <meta property="article:tag" content="hermes-agent">
 <meta property="article:tag" content="kwant">
@@ -68,24 +68,24 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">kwant</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a></nav>
     <h1>OpenClaw vs Hermes Agent vs kwant: self-hosted AI agents</h1>
     <p class="lede">A fair look at OpenClaw, Hermes Agent and kwant, three self-hosted AI agents. What each is built for, where each is the better pick, and how they install.</p>
-    <p class="post-meta">By the kwant team, <time datetime="2026-11-01">November 1, 2026</time>. A 8-minute read.</p>
+    <p class="post-meta">By the kwant team, <time datetime="2026-11-01">November 1, 2026</time>, updated <time datetime="2026-12-27">December 27, 2026</time>. A 8-minute read.</p>
   </div>
 </section>
 
 <div class="wrap">
   <article class="prose solo post">
 <p>OpenClaw and Hermes Agent are the two names that come up most when people look for a self-hosted AI agent. kwant, the open-source AI agent team we build at kwant.si, is a much smaller project. This post compares the three using what each project says about itself, and it says plainly where OpenClaw or Hermes Agent is the better pick. We are one of the three, so treat our own paragraphs with that in mind, and check the linked sources.</p>
-<p>Every fact about OpenClaw and Hermes Agent below comes from their own repositories and docs, read on November 1, 2026. Star counts and latest versions are from GitHub on the same day.</p>
+<p>Every fact about OpenClaw and Hermes Agent below comes from their own repositories and docs, read on November 1, 2026. The kwant facts were updated on December 27, 2026. We do not use GitHub star counts here, because they change fast and do not show whether a tool fits your setup.</p>
 <h2 id="the-short-answer">The short answer</h2>
 <ul><li>You want your agent inside the chat apps you already use, with native apps on every platform: <strong>OpenClaw</strong>.</li><li>You want an agent that builds up skills and memory from experience and can run on several kinds of backend, including serverless ones: <strong>Hermes Agent</strong>.</li><li>You want a team of several bots on your own machine, with leads, hand-offs, approvals and a task board, and you're happy with the CLIs you already use: <strong>kwant</strong>.</li></ul>
 <h2 id="what-each-one-is">What each one is</h2>
-<p><strong>OpenClaw</strong> describes itself as "an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux." One Gateway is the local control plane, and it can run as a personal assistant on a laptop or as a shared team deployment. Models and agent harnesses (Claude, Codex, local models) are plugins you can swap. The project is developed in the open by the OpenClaw Foundation, an independent 501(c)(3), under the MIT licence. Latest release v2026.10.9 (October 29, 2026); 393,569 stars on GitHub. (<a href="https://github.com/openclaw/openclaw" rel="noopener">source</a>, as of Nov 1, 2026)</p>
-<p><strong>Hermes Agent</strong> describes itself as "the self-improving AI agent built by Nous Research", with a built-in learning loop: it creates skills from experience, improves them during use, and searches its own past conversations. It has a built-in cron scheduler with delivery to any platform, can spawn subagents, and offers six built-in terminal backends (local, Docker, SSH, Modal, Daytona and Vercel Sandbox). It works with many model providers, including Nous Portal and OpenRouter. It installs on Linux, macOS, native Windows and Android (Termux), and there is also a Hermes Desktop app. MIT licence. Latest release v0.22.5 (October 23, 2026); 259,223 stars. (<a href="https://github.com/NousResearch/hermes-agent" rel="noopener">source</a>, as of Nov 1, 2026)</p>
-<p><strong>kwant</strong> is an open-source (AGPL-3.0, with a commercial option) self-hosted team of AI bots in one binary. Bots share channels and teams and hand work to each other with @mentions. It runs on your laptop, a VPS or Docker, and has a Mac app and a web app that works on a phone. Latest release: Mac app 0.6.0 (November 1, 2026); 16 stars on GitHub. (<a href="https://kwant.si/">kwant.si</a>, <a href="https://github.com/alexsergivan/kwant" rel="noopener">GitHub</a>, as of Nov 1, 2026)</p>
+<p><strong>OpenClaw</strong> describes itself as "an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux." One Gateway is the local control plane, and it can run as a personal assistant on a laptop or as a shared team deployment. Models and agent harnesses (Claude, Codex, local models) are plugins you can swap. The project is developed in the open by the OpenClaw Foundation, an independent 501(c)(3), under the MIT licence. (<a href="https://github.com/openclaw/openclaw" rel="noopener">source</a>, as of Nov 1, 2026)</p>
+<p><strong>Hermes Agent</strong> describes itself as "the self-improving AI agent built by Nous Research", with a built-in learning loop: it creates skills from experience, improves them during use, and searches its own past conversations. It has a built-in cron scheduler with delivery to any platform, can spawn subagents, and offers six built-in terminal backends (local, Docker, SSH, Modal, Daytona and Vercel Sandbox). It works with many model providers, including Nous Portal and OpenRouter. It installs on Linux, macOS, native Windows and Android (Termux), and there is also a Hermes Desktop app. MIT licence. (<a href="https://github.com/NousResearch/hermes-agent" rel="noopener">source</a>, as of Nov 1, 2026)</p>
+<p><strong>kwant</strong> is an open-source (AGPL-3.0, with a commercial option) self-hosted team of AI bots in one Rust binary of about 50 MB, with shared chats and approvals, so you can check work before it is done. Use the web app or the Mac app, the Linux app (beta) or the Windows app (beta), or run it on a server with Docker. Agents can use your Claude, Codex or Grok accounts, an API key, or a local model. Recent changes are in the <a href="https://kwant.si/changelog">changelog</a>.</p>
 <h2 id="comparison-table">Comparison table</h2>
 <figure class="compare">
 <table>
-<caption>As each project describes itself, checked November 1, 2026</caption>
+<caption>As each project describes itself. OpenClaw and Hermes Agent checked November 1, 2026, kwant updated December 27, 2026</caption>
 <thead><tr><th scope="col"></th><th scope="col">OpenClaw</th><th scope="col">Hermes Agent</th><th scope="col">kwant</th></tr></thead>
 <tbody>
 <tr><th scope="row">Built around</th><td data-label="OpenClaw"><span>One assistant reached through chat channels</span></td><td data-label="Hermes Agent"><span>One self-improving agent with a learning loop</span></td><td data-label="kwant"><span>A team of bots with leads and hand-offs</span></td></tr>
@@ -96,13 +96,11 @@
 <tr><th scope="row">Scheduling</th><td data-label="OpenClaw"><span>Built-in scheduler ("Automations") that can deliver to a chat channel or webhook</span></td><td data-label="Hermes Agent"><span>Built-in cron scheduler with delivery to any platform</span></td><td data-label="kwant"><span>Routines and cron rules, on your own machine</span></td></tr>
 <tr><th scope="row">Approvals and safety</th><td data-label="OpenClaw"><span>Exec approvals with allowlists; tools run on the host for the main session unless you configure sandboxing</span></td><td data-label="Hermes Agent"><span>Dangerous-command approval (manual, smart or off) and container isolation</span></td><td data-label="kwant"><span>Three approval modes (ask, smart, off); payments always ask; optional Flight School tiers</span></td></tr>
 <tr><th scope="row">Licence</th><td data-label="OpenClaw"><span>MIT</span></td><td data-label="Hermes Agent"><span>MIT</span></td><td data-label="kwant"><span>AGPL-3.0, commercial option</span></td></tr>
-<tr><th scope="row">Latest release (Nov 1, 2026)</th><td data-label="OpenClaw"><span>v2026.10.9</span></td><td data-label="Hermes Agent"><span>v0.22.5</span></td><td data-label="kwant"><span>Mac 0.6.0</span></td></tr>
-<tr><th scope="row">GitHub stars (Nov 1, 2026)</th><td data-label="OpenClaw"><span>393,569</span></td><td data-label="Hermes Agent"><span>259,223</span></td><td data-label="kwant"><span>16</span></td></tr>
 </tbody>
 </table>
 </figure>
 <h2 id="pick-openclaw-if">Pick OpenClaw if…</h2>
-<ul><li>You want to message your agent from WhatsApp, iMessage, Telegram or Slack. kwant's interface is its own web and Mac apps, so it isn't the pick for that.</li><li>You want native apps on macOS, iOS, Android, Windows and Linux. kwant's desktop app is for Mac and Linux, with a Windows beta since 0.7.7.</li><li>You want a very large community around the project. By GitHub stars, OpenClaw is far larger than kwant (393,569 against 16), and that is a real advantage for help, plugins and examples.</li></ul>
+<ul><li>You want to message your agent from WhatsApp, iMessage, Telegram or Slack. kwant's interface is its own web and Mac apps, so it isn't the pick for that.</li><li>You want native apps on macOS, iOS, Android, Windows and Linux. kwant's desktop app is for Mac and Linux, with a Windows beta since 0.7.7.</li><li>You want a very large community around the project. OpenClaw has a much larger community than kwant, and that is a real advantage for help, plugins and examples.</li></ul>
 <p>Check the <a href="https://docs.openclaw.ai/gateway/security" rel="noopener">OpenClaw security guide</a> before you connect other people: the README notes that tools run on the host for the main session unless you configure sandboxing.</p>
 <h2 id="pick-hermes-agent-if">Pick Hermes Agent if…</h2>
 <ul><li>You want an agent that learns: skills created from experience, searchable past sessions, a model of you across sessions.</li><li>You want to run it somewhere other than your own box, such as a Docker container, over SSH, or on Modal, Daytona or Vercel Sandbox.</li><li>You want a built-in scheduler that delivers results to a chat platform.</li><li>You're on Windows. Hermes Agent installs natively there; kwant's Windows app is a beta since 0.7.7.</li></ul>
